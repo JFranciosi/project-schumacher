@@ -1,0 +1,193 @@
+<section class="training-page">
+  <div class="training-header">
+    <h1>Garage di allenamento</h1>
+    <p>
+      Progetta le tue sessioni come un ingegnere di pista: esercizi, serie,
+      ripetizioni e pesi pensati per i piloti di Formula.
+    </p>
+  </div>
+
+  <div class="training-actions">
+    <a routerLink="/new-workout" class="primary-button">
+      + Nuova sessione
+    </a>
+    <a routerLink="/workouts" class="secondary-button">
+      Sessioni passate
+    </a>
+    <a routerLink="/exercise-history" class="secondary-button">
+      Storico esercizi
+    </a>
+  </div>
+
+  <div class="training-layout">
+    <aside class="training-panel">
+      <h2>
+        {{ editMode ? 'Modifica esercizio' : 'Nuovo esercizio' }}
+      </h2>
+      <p class="panel-subtitle">
+        Collo, core, braccia, gambe e ore di simulatore: tutto in una sola
+        scheda.
+      </p>
+
+      @if (validationErrors.length > 0) {
+        <ul class="validation-errors">
+          @for (error of validationErrors; track error) {
+            <li>{{ error }}</li>
+          }
+        </ul>
+      }
+
+      <form
+        class="exercise-form"
+        (ngSubmit)="saveExercise()"
+        #exerciseForm="ngForm"
+      >
+        <label>
+          Nome esercizio
+          <input
+            type="text"
+            name="name"
+            required
+            [(ngModel)]="exerciseToEdit.name"
+            placeholder="Es. Plank collo con elastico, Simulatore 20′, ecc."
+          />
+        </label>
+
+        <label>
+          Gruppo muscolare / focus
+          <select
+            name="muscleGroup"
+            required
+            [(ngModel)]="exerciseToEdit.muscleGroup"
+          >
+            <option value="" disabled>Seleziona un gruppo</option>
+            @for (group of muscleGroups; track group) {
+              <option [value]="group">{{ group }}</option>
+            }
+          </select>
+        </label>
+
+        <div class="inline-fields">
+          <label>
+            Serie
+            <input
+              type="number"
+              name="sets"
+              min="1"
+              required
+              [(ngModel)]="exerciseToEdit.sets"
+            />
+          </label>
+
+          <label>
+            Ripetizioni
+            <input
+              type="number"
+              name="reps"
+              min="1"
+              required
+              [(ngModel)]="exerciseToEdit.reps"
+            />
+          </label>
+        </div>
+
+        <label>
+          Peso (kg) / carico
+          <input
+            type="number"
+            name="weightKg"
+            min="0"
+            [(ngModel)]="exerciseToEdit.weightKg"
+            placeholder="Opzionale (per il simulatore puoi lasciare vuoto)"
+          />
+        </label>
+
+        <label>
+          Note
+          <textarea
+            name="notes"
+            [(ngModel)]="exerciseToEdit.notes"
+            placeholder="Es. Mantieni neutra la cervicale, respira ogni ripetizione, ecc."
+          ></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-button">
+            {{ editMode ? 'Salva modifiche' : 'Aggiungi esercizio' }}
+          </button>
+          @if (editMode) {
+            <button
+              type="button"
+              class="secondary-button"
+              (click)="cancelEdit()"
+            >
+              Annulla
+            </button>
+          }
+        </div>
+      </form>
+    </aside>
+
+    <section class="training-list">
+      <header class="list-header">
+        <h2>Lista esercizi da pilota</h2>
+      </header>
+
+      @if (exercises.length === 0) {
+        <p class="empty-state">
+          Nessun esercizio ancora. Inizia creando il tuo primo esercizio
+          dedicato alla guida: collo, core, braccia o simulatore.
+        </p>
+      } @else {
+        <div class="exercise-grid">
+          @for (item of exercises; track item.id) {
+            <article class="exercise-card">
+              <header class="exercise-card-header">
+                <h3>{{ item.name }}</h3>
+                <span class="exercise-tag">{{ item.muscleGroup }}</span>
+              </header>
+
+              <p class="exercise-meta">
+                <span>
+                  Serie: <strong>{{ item.sets }}</strong>
+                </span>
+                <span>
+                  Ripetizioni: <strong>{{ item.reps }}</strong>
+                </span>
+                @if (item.weightKg) {
+                  <span>
+                    Carico: <strong>{{ item.weightKg }}kg</strong>
+                  </span>
+                }
+              </p>
+
+              @if (item.notes) {
+                <p class="exercise-notes">
+                  {{ item.notes }}
+                </p>
+              }
+
+              <div class="exercise-actions">
+                <button
+                  type="button"
+                  class="icon-button"
+                  (click)="editExercise(item)"
+                >
+                  Modifica
+                </button>
+                <button
+                  type="button"
+                  class="icon-button destructive"
+                  (click)="deleteExercise(item.id)"
+                >
+                  Elimina
+                </button>
+              </div>
+            </article>
+          }
+        </div>
+      }
+    </section>
+  </div>
+</section>
+

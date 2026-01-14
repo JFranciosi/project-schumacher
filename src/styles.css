@@ -1,9 +1,21 @@
 /* You can add global styles to this file, and also import other style files */
 
 body {
-  background: linear-gradient(135deg, #ffffcc 0%, #ccffff 50%, #ffccff 100%);
+  background-color: #CC0000;
+  background-image: 
+    radial-gradient(circle at 20% 30%, white 1px, transparent 1px),
+    radial-gradient(circle at 60% 70%, white 1px, transparent 1px),
+    radial-gradient(circle at 80% 20%, white 1px, transparent 1px),
+    radial-gradient(circle at 40% 80%, white 1px, transparent 1px),
+    radial-gradient(circle at 10% 50%, white 1px, transparent 1px),
+    radial-gradient(circle at 90% 60%, white 1px, transparent 1px),
+    radial-gradient(circle at 30% 10%, white 1px, transparent 1px),
+    radial-gradient(circle at 70% 90%, white 1px, transparent 1px);
+  background-size: 200px 200px, 180px 180px, 220px 220px, 190px 190px, 210px 210px, 200px 200px, 195px 195px, 205px 205px;
+  background-position: 0 0, 50px 50px, 100px 100px, 150px 150px, 200px 200px, 250px 250px, 300px 300px, 350px 350px;
   background-attachment: fixed;
-  font-family: 'Comic Sans MS', 'Arial', cursive;
+  font-family: 'Times New Roman', Times, serif;
   margin: 0;
   padding: 0;
+  color: #000000;
 }

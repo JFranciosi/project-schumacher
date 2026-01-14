@@ -1,0 +1,128 @@
+<section class="exercise-history-page">
+  <div class="history-header">
+    <h1>Storico esercizi</h1>
+    <p>Visualizza l'evoluzione di serie, ripetizioni e pesi per ogni esercizio nel tempo.</p>
+  </div>
+
+  <div class="history-actions">
+    <a routerLink="/new-workout" class="primary-button">
+      + Nuova sessione
+    </a>
+    <a routerLink="/workouts" class="secondary-button">
+      Sessioni passate
+    </a>
+    <a routerLink="/training" class="secondary-button">
+      Gestisci esercizi
+    </a>
+  </div>
+
+  @if (exerciseHistories.length === 0) {
+    <div class="empty-state">
+      <p>Nessuno storico disponibile. Crea una sessione di allenamento per iniziare a tracciare i tuoi progressi.</p>
+      <a routerLink="/new-workout" class="primary-button">
+        Crea la tua prima sessione
+      </a>
+    </div>
+  } @else {
+    <div class="history-layout">
+      <aside class="exercise-selector">
+        <h2>Esercizi</h2>
+        <div class="exercise-list">
+          @for (history of exerciseHistories; track history.exercise.id) {
+            <button
+              type="button"
+              class="exercise-select-button"
+              [class.selected]="selectedExerciseId === history.exercise.id"
+              (click)="selectExercise(history.exercise.id)"
+            >
+              <div class="exercise-select-info">
+                <strong>{{ history.exercise.name }}</strong>
+                <span class="exercise-tag">{{ history.exercise.muscleGroup }}</span>
+                <span class="history-count">{{ history.history.length }} sessioni</span>
+              </div>
+            </button>
+          }
+        </div>
+      </aside>
+
+      <section class="history-content">
+        @if (selectedHistory) {
+          <div class="exercise-details">
+            <h2>{{ selectedHistory.exercise.name }}</h2>
+            <p class="exercise-meta">
+              <span class="exercise-tag">{{ selectedHistory.exercise.muscleGroup }}</span>
+              <span>{{ selectedHistory.history.length }} sessioni totali</span>
+            </p>
+
+            <div class="history-timeline">
+              @for (item of selectedHistory.history; track item.session.id) {
+                <article class="history-entry">
+                  <header class="entry-header">
+                    <h3>{{ formatDate(item.session.date) }}</h3>
+                  </header>
+
+                  <div class="entry-stats">
+                    <div class="stat-item">
+                      <span class="stat-label">Serie:</span>
+                      <span class="stat-value">{{ item.execution.sets }}</span>
+                    </div>
+                    <div class="stat-item">
+                      <span class="stat-label">Rip. medie:</span>
+                      <span class="stat-value">{{ getAverageReps(item.execution) }}</span>
+                    </div>
+                    @if (getAverageWeight(item.execution) !== null) {
+                      <div class="stat-item">
+                        <span class="stat-label">Peso medio:</span>
+                        <span class="stat-value">{{ getAverageWeight(item.execution) }}kg</span>
+                      </div>
+                    }
+                    @if (getMaxWeight(item.execution) !== null) {
+                      <div class="stat-item">
+                        <span class="stat-label">Peso max:</span>
+                        <span class="stat-value">{{ getMaxWeight(item.execution) }}kg</span>
+                      </div>
+                    }
+                    @if (getTotalVolume(item.execution) > 0) {
+                      <div class="stat-item">
+                        <span class="stat-label">Volume totale:</span>
+                        <span class="stat-value">{{ getTotalVolume(item.execution) }}kg</span>
+                      </div>
+                    }
+                  </div>
+
+                  <div class="entry-sets">
+                    <h4>Dettaglio serie:</h4>
+                    <div class="sets-grid">
+                      @for (set of [].constructor(item.execution.sets); track $index; let setIndex = $index) {
+                        <div class="set-detail">
+                          <span class="set-number">Serie {{ setIndex + 1 }}</span>
+                          <span class="set-data">
+                            {{ item.execution.reps[setIndex] }}x
+                            @if (item.execution.weightsKg[setIndex]) {
+                              @ {{ item.execution.weightsKg[setIndex] }}kg
+                            }
+                          </span>
+                        </div>
+                      }
+                    </div>
+                  </div>
+
+                  @if (item.execution.notes) {
+                    <div class="entry-notes">
+                      <strong>Note:</strong>
+                      <p>{{ item.execution.notes }}</p>
+                    </div>
+                  }
+                </article>
+              }
+            </div>
+          </div>
+        } @else {
+          <div class="empty-selection">
+            <p>Seleziona un esercizio dalla lista per visualizzare il suo storico.</p>
+          </div>
+        }
+      </section>
+    </div>
+  }
+</section>

@@ -1,0 +1,83 @@
+<section class="workouts-list-page">
+  <div class="workouts-header">
+    <h1>Sessioni di allenamento</h1>
+    <p>Rivedi tutte le tue sessioni di allenamento passate.</p>
+  </div>
+
+  <div class="workouts-actions">
+    <a routerLink="/new-workout" class="primary-button">
+      + Nuova sessione
+    </a>
+    <a routerLink="/training" class="secondary-button">
+      Gestisci esercizi
+    </a>
+    <a routerLink="/exercise-history" class="secondary-button">
+      Storico esercizi
+    </a>
+  </div>
+
+  @if (sessions.length === 0) {
+    <div class="empty-state">
+      <p>Nessuna sessione di allenamento ancora registrata.</p>
+      <a routerLink="/new-workout" class="primary-button">
+        Crea la tua prima sessione
+      </a>
+    </div>
+  } @else {
+    <div class="sessions-grid">
+      @for (session of sessions; track session.id) {
+        <article class="session-card">
+          <header class="session-card-header">
+            <h3>{{ formatDate(session.date) }}</h3>
+            <button
+              type="button"
+              class="delete-button"
+              (click)="deleteSession(session.id)"
+              title="Elimina sessione"
+            >
+              ×
+            </button>
+          </header>
+
+          <div class="session-stats">
+            <span>
+              <strong>{{ getTotalExercises(session) }}</strong> esercizi
+            </span>
+            <span>
+              <strong>{{ getTotalSets(session) }}</strong> serie totali
+            </span>
+          </div>
+
+          <div class="session-exercises">
+            <h4>Esercizi eseguiti:</h4>
+            <ul>
+              @for (exercise of session.exercises; track exercise.exerciseId) {
+                <li>
+                  <strong>{{ exercise.exerciseName }}</strong>
+                  <span class="exercise-tag">{{ exercise.muscleGroup }}</span>
+                  <div class="exercise-sets-summary">
+                    @for (set of [].constructor(exercise.sets); track $index; let setIndex = $index) {
+                      <span class="set-badge">
+                        S{{ setIndex + 1 }}: {{ exercise.reps[setIndex] }}x
+                        @if (exercise.weightsKg[setIndex]) {
+                          @{{ exercise.weightsKg[setIndex] }}kg
+                        }
+                      </span>
+                    }
+                  </div>
+                </li>
+              }
+            </ul>
+          </div>
+
+          @if (session.notes) {
+            <div class="session-notes">
+              <strong>Note:</strong>
+              <p>{{ session.notes }}</p>
+            </div>
+          }
+        </article>
+      }
+    </div>
+  }
+</section>

@@ -1,0 +1,120 @@
+<section class="new-workout-page">
+  <div class="workout-header">
+    <h1>Nuova sessione di allenamento</h1>
+    <p>Seleziona gli esercizi e registra serie, ripetizioni e pesi per ogni set.</p>
+  </div>
+
+  @if (validationErrors.length > 0) {
+    <ul class="validation-errors">
+      @for (error of validationErrors; track error) {
+        <li>{{ error }}</li>
+      }
+    </ul>
+  }
+
+  <div class="workout-layout">
+    <aside class="exercise-selector">
+      <h2>Seleziona esercizi</h2>
+      @if (availableExercises.length === 0) {
+        <p class="empty-state">Nessun esercizio disponibile. Crea prima degli esercizi nella pagina di allenamento.</p>
+      } @else {
+        <div class="exercise-list">
+          @for (exercise of availableExercises; track exercise.id) {
+            <button
+              type="button"
+              class="exercise-select-button"
+              [class.selected]="isExerciseSelected(exercise.id)"
+              [disabled]="isExerciseSelected(exercise.id)"
+              (click)="addExercise(exercise)"
+            >
+              <div class="exercise-select-info">
+                <strong>{{ exercise.name }}</strong>
+                <span class="exercise-tag">{{ exercise.muscleGroup }}</span>
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </aside>
+
+    <section class="workout-content">
+      @if (selectedExercises.length === 0) {
+        <div class="empty-workout">
+          <p>Nessun esercizio selezionato. Seleziona gli esercizi dalla lista a sinistra per iniziare.</p>
+        </div>
+      } @else {
+        <div class="selected-exercises">
+          @for (exercise of selectedExercises; track exercise.exerciseId; let i = $index) {
+            <article class="workout-exercise-card">
+              <header class="exercise-card-header">
+                <h3>{{ exercise.exerciseName }}</h3>
+                <span class="exercise-tag">{{ exercise.muscleGroup }}</span>
+                <button
+                  type="button"
+                  class="remove-button"
+                  (click)="removeExercise(i)"
+                  title="Rimuovi esercizio"
+                >
+                  ×
+                </button>
+              </header>
+
+              <div class="sets-container">
+                @for (set of [].constructor(exercise.sets); track $index; let setIndex = $index) {
+                  <div class="set-row">
+                    <span class="set-number">Serie {{ setIndex + 1 }}</span>
+                    <div class="set-inputs">
+                      <label>
+                        Ripetizioni
+                        <input
+                          type="number"
+                          min="1"
+                          [value]="exercise.reps[setIndex]"
+                          (input)="updateSetData(i, setIndex, 'reps', +($any($event.target).value))"
+                        />
+                      </label>
+                      <label>
+                        Peso (kg)
+                        <input
+                          type="number"
+                          min="0"
+                          step="0.5"
+                          [value]="exercise.weightsKg[setIndex]"
+                          (input)="updateSetData(i, setIndex, 'weight', +($any($event.target).value) || undefined)"
+                          placeholder="Opzionale"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                }
+              </div>
+
+              @if (exercise.notes) {
+                <p class="exercise-notes">{{ exercise.notes }}</p>
+              }
+            </article>
+          }
+        </div>
+
+        <div class="workout-notes">
+          <label>
+            Note sulla sessione
+            <textarea
+              [(ngModel)]="sessionNotes"
+              placeholder="Es. Sensazioni, difficoltà, obiettivi raggiunti..."
+            ></textarea>
+          </label>
+        </div>
+
+        <div class="workout-actions">
+          <button type="button" class="secondary-button" (click)="cancel()">
+            Annulla
+          </button>
+          <button type="button" class="primary-button" (click)="saveWorkout()">
+            Salva sessione
+          </button>
+        </div>
+      }
+    </section>
+  </div>
+</section>
