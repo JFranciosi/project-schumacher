@@ -2,7 +2,7 @@
   min-height: 100vh;
   padding: 20px;
   background-color: #CC0000;
-  background-image: 
+  background-image:
     radial-gradient(circle at 20% 30%, #FFFFDD 2px, transparent 10px),
     radial-gradient(circle at 60% 70%, #FFFFDD 2px, transparent 10px),
     radial-gradient(circle at 80% 20%, #FFFFDD 2px, transparent 10px),
@@ -63,8 +63,14 @@
   border: 20px solid #FFCC33;
 }
 
-#third_row img {
+#third_row img,
+#fourth_row img {
   max-width: 400px;
+}
+
+#fourth_row {
+  display: flex;
+  justify-content: flex-start;
 }
 
 .white {
@@ -92,10 +98,10 @@ button {
   font-family: 'Times New Roman', Times, serif;
   font-size: 2em;
   color: white;
-	background-color: darkred;
-	padding: .4em 1.2em;
-	border: 6px solid #222222;
-	cursor: pointer;
+  background-color: darkred;
+  padding: .4em 1.2em;
+  border: 6px solid #222222;
+  cursor: pointer;
 }
 
 @media (max-width: 768px) {
@@ -120,7 +126,8 @@ button {
   }
 
   #first_row img,
-  #third_row img {
+  #third_row img,
+  #fourth_row img {
     max-width: 100%;
   }
 
@@ -167,5 +174,3 @@ button {
     max-width: 300px;
   }
 }
-
-
